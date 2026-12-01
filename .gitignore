@@ -1,10 +1,13 @@
+# Private repo for problem inputs
+inputs-repo/
+**/input/
+
+# Environment settings
+.vscode/settings.json
+
+# Python
 __pycache__/
 *.pyc
 *.pyo
-venv/
 .pytest_cache
-.vscode/settings.json
 .python-version
-
-inputs-repo/
-**/input/
