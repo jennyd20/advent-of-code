@@ -5,3 +5,6 @@ venv/
 .pytest_cache
 .vscode/settings.json
 .python-version
+
+inputs-repo/
+**/input/
