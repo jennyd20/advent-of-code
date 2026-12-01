@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Advent of Code {year} - Day {day}."""
+
+from pathlib import Path
+
+
+def solve(data, problem_part):
+    """Process the data for the problem."""
+    modified_data = data  # Deal with data here
+    if problem_part == 1:
+        return part1(modified_data)
+    return part2(modified_data)
+
+
+def part1(data):
+    """Solution for part 1."""
+    _ = data
+
+
+def part2(data):
+    """Solution for part 2."""
+    _ = data
+
+
+########### SCRIPT EXECUTION ###########
+
+INPUT_DIR = Path(__file__).parent / "input"
+
+PROBLEM_PART = 1
+SAMPLE_NUM = 1  # Set to none for actual input, otherwise can reference
+# sample2.txt or others as needed.
+
+
+def main(problem_part=PROBLEM_PART, sample_num=SAMPLE_NUM, input_dir=INPUT_DIR):
+    """Load the chosen input file and run the requested puzzle part."""
+    filename = f"{sample_input_name}" if sample_num else "{input_name}"
+    data = (input_dir / filename).read_text(encoding="utf-8").strip().splitlines()
+
+    label = f"sample {{sample_num}}" if sample_num else "personalized"
+    print(f"Running Part {{problem_part}} ({{label}}):")
+    return solve(data, problem_part)
+
+
+if __name__ == "__main__":
+    print(main())

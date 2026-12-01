@@ -4,6 +4,7 @@ inputs-repo/
 
 # Environment settings
 .vscode/settings.json
+.env
 
 # Python
 __pycache__/
