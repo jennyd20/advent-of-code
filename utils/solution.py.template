@@ -1,44 +1,74 @@
 #!/usr/bin/env python3
-"""Advent of Code {year} - Day {day}."""
+"""
+Advent of Code {year} - Day {day}
+https://adventofcode.com/{year}/day/{day}
+"""
 
 from pathlib import Path
 
 
-def solve(data, problem_part):
-    """Process the data for the problem."""
-    modified_data = data  # Deal with data here
+# ==============================================================================
+# MAIN SOLVER
+# ==============================================================================
+def solve(problem_part: int, data: list[str], data_label: str = None) -> str:
+    """Solve the day's Advent of Code problem."""
+    if data_label:
+        print(f"Running Part {{problem_part}} ({{data_label}})...")
     if problem_part == 1:
-        return part1(modified_data)
-    return part2(modified_data)
+        return part1(data)
+    return part2(data)
 
 
-def part1(data):
+# ==============================================================================
+# PART 1
+# ==============================================================================
+def part1(data: list | str):
     """Solution for part 1."""
     _ = data
 
 
-def part2(data):
+# ==============================================================================
+# PART 2
+# ==============================================================================
+def part2(data: list | str):
     """Solution for part 2."""
     _ = data
 
 
-########### SCRIPT EXECUTION ###########
-
+# ==============================================================================
+# SCRIPT EXECUTION
+# ==============================================================================
 INPUT_DIR = Path(__file__).parent / "input"
 
 PROBLEM_PART = 1
-SAMPLE_NUM = 1  # Set to none for actual input, otherwise can reference
-# sample2.txt or others as needed.
+SAMPLE_NUM = 1  # Set to none for actual input, set to 1+ for sample*.txt
 
 
-def main(problem_part=PROBLEM_PART, sample_num=SAMPLE_NUM, input_dir=INPUT_DIR):
+def get_data(
+    sample_num: int = SAMPLE_NUM, input_dir: str = INPUT_DIR
+) -> tuple[list, str]:
+    """Return the contents of an input file and a label describing the type of input."""
+    filename, data_label = (
+        (f"{sample_input_name}", f"sample{{sample_num}}")
+        if sample_num
+        else ("{input_name}", "personalized")
+    )
+    return (input_dir / filename).read_text(
+        encoding="utf-8"
+    ).strip().splitlines(), data_label
+
+
+def main(
+    problem_part: int = PROBLEM_PART,
+    sample_num: int = SAMPLE_NUM,
+    input_dir: str = INPUT_DIR,
+) -> str | int:
     """Load the chosen input file and run the requested puzzle part."""
-    filename = f"{sample_input_name}" if sample_num else "{input_name}"
-    data = (input_dir / filename).read_text(encoding="utf-8").strip().splitlines()
 
-    label = f"sample {{sample_num}}" if sample_num else "personalized"
-    print(f"Running Part {{problem_part}} ({{label}}):")
-    return solve(data, problem_part)
+    # # Test sample cases
+    # assert solve(1, *get_data(1)) == 16
+
+    return solve(problem_part, *get_data(sample_num, input_dir))
 
 
 if __name__ == "__main__":
