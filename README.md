@@ -4,7 +4,7 @@ Solutions for [Advent of Code](https://adventofcode.com).
 
 ## Setup & Private Inputs
 
-Puzzle inputs are stored in a separate private repository (`inputs-repo/`) and linked into each year's directory (`<year>/input`) via `link_inputs.py` (using directory junctions on Windows and symbolic links on Linux/macOS).
+Puzzle inputs are stored in a separate private repository (`inputs-repo/`) and linked into each year's directory (`<year>/input`) via `utils/link_inputs.py` (using directory junctions on Windows and symbolic links on Linux/macOS).
 
 This repository also uses a shared `utils` package across solution scripts, installed in editable mode so imports work regardless of which directory you run scripts from.
 
@@ -44,7 +44,7 @@ This repository also uses a shared `utils` package across solution scripts, inst
 4. **Link the input folders:**
 
    ```bash
-   python link_inputs.py
+   python utils/link_inputs.py
    ```
 
 ### Running Solutions
@@ -59,5 +59,5 @@ python 2026/day01.py
 
 You can add a new year in either of two ways:
 
-- **Option A (from `inputs-repo`):** Create a new year folder inside `inputs-repo/` (e.g., `mkdir inputs-repo/2027`) and run `python link_inputs.py` to generate `<year>/input`.
-- **Option B (from the year folder):** Create `<year>/input` directly and run `python link_inputs.py` to migrate it into `inputs-repo/<year>` and replace it with a link automatically.
+- **Option A (from `inputs-repo`):** Create a new year folder inside `inputs-repo/` (e.g., `mkdir inputs-repo/2027`) and run `python utils/link_inputs.py` to generate `<year>/input`.
+- **Option B (from the year folder):** Create `<year>/input` directly and run `python utils/link_inputs.py` to migrate it into `inputs-repo/<year>` and replace it with a link automatically.

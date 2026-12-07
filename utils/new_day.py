@@ -3,14 +3,19 @@
 # Written with help from Google AI Assistant
 
 import os
+import sys
 from pathlib import Path
+import shutil
 import urllib.error
 import urllib.request
 import subprocess
 import argparse
 from datetime import datetime
+import link_inputs as link
 
 ROOT = Path(__file__).parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 TEMPLATE_NAME = "solution.py.template"
 LINK_SCRIPT = "link-inputs.ps1"
 INPUT_FOLDER = "input"
@@ -35,6 +40,7 @@ def main() -> None:
     year_dir = ROOT / str(args.year)
     input_dir = year_dir / INPUT_FOLDER
     year_dir.mkdir(parents=True, exist_ok=True)
+    link.main()
     input_dir.mkdir(parents=True, exist_ok=True)
 
     # Ensure <year>/input is migrated and linked to inputs-repo/<year>
@@ -47,7 +53,8 @@ def main() -> None:
     files = create_files(args, year_dir, input_dir, day_prefix)
 
     # Open the solution and sample input files in VS Code
-    subprocess.run(["code", *(str(f) for f in files)], shell=True, check=False)
+    if code_bin := shutil.which("code"):
+        subprocess.run([code_bin, *(str(f) for f in files)], check=False)
 
 
 def parse_args():
