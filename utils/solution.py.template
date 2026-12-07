@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-Advent of Code {year} - Day {day}
+Advent of Code $year - Day $day
 https://adventofcode.com/{year}/day/{day}
 """
 
-from pathlib import Path
+from utils.file_io import get_data
 
 
 # ==============================================================================
 # MAIN SOLVER
 # ==============================================================================
-def solve(problem_part: int, data: list[str], data_label: str = "") -> int:
+def solve(
+    problem_part: int, data: list[str], data_label: str | None = None
+) -> str | int:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
@@ -22,7 +24,7 @@ def solve(problem_part: int, data: list[str], data_label: str = "") -> int:
 # ==============================================================================
 # PART 1
 # ==============================================================================
-def part1(data: list | str) -> int:
+def part1(data: list | str) -> str | int:
     """Solution for part 1."""
     _ = data
     return 0
@@ -31,7 +33,7 @@ def part1(data: list | str) -> int:
 # ==============================================================================
 # PART 2
 # ==============================================================================
-def part2(data: list | str) -> int:
+def part2(data: list | str) -> str | int:
     """Solution for part 2."""
     _ = data
     return 0
@@ -40,47 +42,22 @@ def part2(data: list | str) -> int:
 # ==============================================================================
 # SCRIPT EXECUTION
 # ==============================================================================
-
-
 PROBLEM_PART = 1
-SAMPLE_NUM = 1  # Set to none for actual input, set to 1+ for sample*.txt
 
 
 def main(
     problem_part: int = PROBLEM_PART,
-    sample_num: int | None = SAMPLE_NUM,
 ) -> str | int:
     """Run the code to find the solution."""
+    # Check the examples given in the problem set.
+    # verify_examples()
 
-    # # Optionally run test cases
-    # run_tests()
-
-    return solve(problem_part, *get_data(sample_num))
-
-
-INPUT_DIR = Path(__file__).resolve().parent / "input"
+    return solve(problem_part, *get_data())
 
 
-def get_data(
-    sample_num: int | None = SAMPLE_NUM,
-    input_dir: Path = INPUT_DIR,
-    use_label: bool = True,
-) -> tuple[list, str]:
-    """Return the contents of an input file and a label describing the type of input."""
-    filename = (
-        f"$sample_prefix{sample_num}$sample_suffix" if sample_num else "$input_name"
-    )
-    data_label = (
-        ((f"sample{sample_num}") if sample_num else "personalized") if use_label else ""
-    )
-    return (input_dir / filename).read_text(encoding="utf-8").rstrip(
-        "\r\n"
-    ).splitlines(), data_label
-
-
-def run_tests():
-    """Run samples against the solution code."""
-    return
+def verify_examples() -> None:
+    """Verify the given problem examples."""
+    # assert solve(1, *get_data(1)) == 1
 
 
 if __name__ == "__main__":

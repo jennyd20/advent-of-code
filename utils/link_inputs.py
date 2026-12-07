@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Migrates real <year>/input folders into inputs-repo/<year> and links all years."""
 
-from pathlib import Path
 import os
 import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE_REPO = ROOT / "inputs-repo"

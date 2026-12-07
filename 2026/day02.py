@@ -4,13 +4,13 @@ Advent of Code 2026 - Day 2
 https://adventofcode.com/2026/day/2
 """
 
-from pathlib import Path
+from utils.file_io import get_data
 
 
 # ==============================================================================
 # MAIN SOLVER
 # ==============================================================================
-def solve(problem_part: int, data: list[str], data_label: str = "") -> int:
+def solve(problem_part: int, data: list[str], data_label: str | None = None) -> int:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
@@ -99,17 +99,15 @@ def get_wp_options(point: str, wp_options_map: dict[str, str], waypoints: str):
 # SCRIPT EXECUTION
 # ==============================================================================
 PROBLEM_PART = 1
-SAMPLE_NUM = 1  # Set to none for actual input, set to 1+ for sample*.txt
 
 
 def main(
     problem_part: int = PROBLEM_PART,
-    sample_num: int = SAMPLE_NUM,
 ) -> str | int:
     """Run the code to find the solution."""
     # Check the examples given in the problem set.
     # verify_examples()
-    return solve(problem_part, *get_data(sample_num))
+    return solve(problem_part, *get_data())
 
 
 def verify_examples():
@@ -122,22 +120,6 @@ def verify_examples():
     assert solve(2, *get_data(6)) == 33
     assert solve(2, *get_data(7)) == 55
     assert solve(2, *get_data(8)) == 103
-
-
-def get_data(
-    sample_num: int = SAMPLE_NUM,
-    input_dir: Path = Path(__file__).resolve().parent
-    / "input",  # Default input directory
-) -> tuple[list, str]:
-    """Return the contents of a file and a label describing its origin."""
-    filename, data_label = (
-        (f"day02_sample{sample_num}.txt", f"sample {sample_num}")
-        if sample_num
-        else ("day02_input.txt", "personalized")
-    )
-    return (input_dir / filename).read_text(
-        encoding="utf-8"
-    ).strip().splitlines(), data_label
 
 
 if __name__ == "__main__":

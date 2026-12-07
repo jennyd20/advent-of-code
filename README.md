@@ -13,7 +13,7 @@ This repository also uses a shared `utils` package across solution scripts, inst
 1. **Clone this repository:**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/jennyd20/advent-of-code
    cd advent-of-code
    ```
 
@@ -35,7 +35,7 @@ This repository also uses a shared `utils` package across solution scripts, inst
 
    _(Note: Using `-e` links the `utils/` folder directly, so edits to utility modules take effect immediately without reinstalling.)_
 
-3. **Clone the private inputs repository into `inputs-repo`:**
+3. **Clone your personal inputs repository into `inputs-repo`:**
 
    ```bash
    git clone <your-inputs-repo-url> inputs-repo
@@ -46,6 +46,20 @@ This repository also uses a shared `utils` package across solution scripts, inst
    ```bash
    python utils/link_inputs.py
    ```
+
+### Scaffolding a New Day
+
+Use `utils/new_day.py` to generate a new solution file from `utils/solution.py.template`, create an empty sample file, and automatically download your puzzle input:
+
+```bash
+# Scaffold today's puzzle:
+python utils/new_day.py
+
+# Scaffold a specific day and year:
+python utils/new_day.py 5 -y 2026
+```
+
+_(Optional: To enable automatic input downloads, create a `.env` file in the project root containing `AOC_SESSION=<your-session-cookie>`.)_
 
 ### Running Solutions
 

@@ -3,36 +3,22 @@
 # Written with help from Google AI Assistant
 
 import argparse
-from datetime import datetime
 import os
-from pathlib import Path
 import shutil
 import subprocess
-import sys
 import urllib.error
 import urllib.request
+from datetime import datetime
+from pathlib import Path
 from string import Template
-import link_inputs as link
 
-ROOT = Path(__file__).parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from utils import link_inputs as link
+from utils.file_io import get_input_name, get_sample_input_name
 
-
+ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_NAME = "solution.py.template"
-LINK_SCRIPT = "link-inputs.ps1"
 INPUT_FOLDER = "input"
 ENV_FILE = ".env"
-
-
-def get_sample_input_name(day_prefix: str, num: int | str = 1):
-    """Definitive name of the sample input file."""
-    return f"{day_prefix}_sample{num}.txt"
-
-
-def get_input_name(day_prefix):
-    """Definitive name of the input file."""
-    return f"{day_prefix}_input.txt"
 
 
 def main() -> None:
@@ -45,9 +31,6 @@ def main() -> None:
     year_dir.mkdir(parents=True, exist_ok=True)
     link.main()
     input_dir.mkdir(parents=True, exist_ok=True)
-
-    # Ensure <year>/input is migrated and linked to inputs-repo/<year>
-    link_inputs()
 
     # Set the prefix for the day's files
     day_prefix = f"day{args.day:02d}"
@@ -71,16 +54,6 @@ def parse_args():
     return parser.parse_args()
 
 
-def link_inputs():
-    """Ensure <year>/input is migrated and linked to inputs-repo/<year>."""
-    link_script = ROOT / LINK_SCRIPT
-    if link_script.exists():
-        subprocess.run(
-            ["powershell", "-ExecutionPolicy", "Bypass", "-File", str(link_script)],
-            check=False,
-        )
-
-
 def create_files(args, year_dir, input_dir, day_prefix):
     """Create the solution file, file for the sample input, and file for personal input."""
 
@@ -99,12 +72,12 @@ def create_files(args, year_dir, input_dir, day_prefix):
     sample_input_file.touch(exist_ok=True)
 
     # Create a solution file using the template
-    solution_file = get_or_create_solution_file(solution_file, args, day_prefix)
+    solution_file = get_or_create_solution_file(solution_file, args)
 
     return solution_file, sample_input_file, input_file
 
 
-def get_or_create_solution_file(solution_file: Path, args, day_prefix) -> Path:
+def get_or_create_solution_file(solution_file: Path, args) -> Path:
     """Returns the existing solution file if it exists, or create a new one
     from file from the template."""
     if solution_file.exists():
@@ -113,15 +86,10 @@ def get_or_create_solution_file(solution_file: Path, args, day_prefix) -> Path:
 
     template_file = Path(__file__).parent / TEMPLATE_NAME
     template = Template(template_file.read_text(encoding="utf-8"))
-    sample_prefix = get_sample_input_name(day_prefix)
-    sample_suffix = "{sample_num}"
     solution_file.write_text(
         template.substitute(
             year=args.year,
             day=args.day,
-            sample_prefix=sample_prefix,
-            sample_suffix=sample_suffix,
-            input_name=get_input_name(day_prefix),
         ),
         encoding="utf-8",
     )
