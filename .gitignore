@@ -1,10 +1,12 @@
 # Private repo for problem inputs
-inputs-repo/
-**/input/
+inputs-repo
+**/input
 
 # Environment settings
+.venv/
 .vscode/settings.json
 .env
+*.egg-info/
 
 # Python
 __pycache__/
