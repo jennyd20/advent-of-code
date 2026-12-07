@@ -10,10 +10,10 @@ from pathlib import Path
 # ==============================================================================
 # MAIN SOLVER
 # ==============================================================================
-def solve(problem_part: int, data: list[str], data_label: str = None) -> str:
+def solve(problem_part: int, data: list[str], data_label: str = "") -> int:
     """Solve the day's Advent of Code problem."""
     if data_label:
-        print(f"Running Part {{problem_part}} ({{data_label}})...")
+        print(f"Running Part {problem_part} ({data_label})...")
     if problem_part == 1:
         return part1(data)
     return part2(data)
@@ -22,53 +22,65 @@ def solve(problem_part: int, data: list[str], data_label: str = None) -> str:
 # ==============================================================================
 # PART 1
 # ==============================================================================
-def part1(data: list | str):
+def part1(data: list | str) -> int:
     """Solution for part 1."""
     _ = data
+    return 0
 
 
 # ==============================================================================
 # PART 2
 # ==============================================================================
-def part2(data: list | str):
+def part2(data: list | str) -> int:
     """Solution for part 2."""
     _ = data
+    return 0
 
 
 # ==============================================================================
 # SCRIPT EXECUTION
 # ==============================================================================
-INPUT_DIR = Path(__file__).parent / "input"
+
 
 PROBLEM_PART = 1
 SAMPLE_NUM = 1  # Set to none for actual input, set to 1+ for sample*.txt
 
 
-def get_data(
-    sample_num: int = SAMPLE_NUM, input_dir: str = INPUT_DIR
-) -> tuple[list, str]:
-    """Return the contents of an input file and a label describing the type of input."""
-    filename, data_label = (
-        (f"{sample_input_name}", f"sample{{sample_num}}")
-        if sample_num
-        else ("{input_name}", "personalized")
-    )
-    return (input_dir / filename).read_text(
-        encoding="utf-8"
-    ).strip().splitlines(), data_label
-
-
 def main(
     problem_part: int = PROBLEM_PART,
-    sample_num: int = SAMPLE_NUM,
-    input_dir: str = INPUT_DIR,
+    sample_num: int | None = SAMPLE_NUM,
 ) -> str | int:
-    """Load the chosen input file and run the requested puzzle part."""
+    """Run the code to find the solution."""
 
-    # # Test sample cases
-    # assert solve(1, *get_data(1)) == 16
+    # # Optionally run test cases
+    # run_tests()
 
-    return solve(problem_part, *get_data(sample_num, input_dir))
+    return solve(problem_part, *get_data(sample_num))
+
+
+INPUT_DIR = Path(__file__).resolve().parent / "input"
+
+
+def get_data(
+    sample_num: int | None = SAMPLE_NUM,
+    input_dir: Path = INPUT_DIR,
+    use_label: bool = True,
+) -> tuple[list, str]:
+    """Return the contents of an input file and a label describing the type of input."""
+    filename = (
+        f"$sample_prefix{sample_num}$sample_suffix" if sample_num else "$input_name"
+    )
+    data_label = (
+        ((f"sample{sample_num}") if sample_num else "personalized") if use_label else ""
+    )
+    return (input_dir / filename).read_text(encoding="utf-8").rstrip(
+        "\r\n"
+    ).splitlines(), data_label
+
+
+def run_tests():
+    """Run samples against the solution code."""
+    return
 
 
 if __name__ == "__main__":

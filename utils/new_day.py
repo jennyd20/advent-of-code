@@ -2,20 +2,23 @@
 
 # Written with help from Google AI Assistant
 
-import os
-import sys
-from pathlib import Path
-import shutil
-import urllib.error
-import urllib.request
-import subprocess
 import argparse
 from datetime import datetime
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from string import Template
 import link_inputs as link
 
 ROOT = Path(__file__).parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+
 TEMPLATE_NAME = "solution.py.template"
 LINK_SCRIPT = "link-inputs.ps1"
 INPUT_FOLDER = "input"
@@ -36,7 +39,7 @@ def main() -> None:
     """Parse CLI arguments, create files/junctions, and open in VS Code."""
     args = parse_args()
 
-    # Set up folders and files
+    # Set up year folder and link <year>/input -> inputs-repo/<year>
     year_dir = ROOT / str(args.year)
     input_dir = year_dir / INPUT_FOLDER
     year_dir.mkdir(parents=True, exist_ok=True)
@@ -96,22 +99,34 @@ def create_files(args, year_dir, input_dir, day_prefix):
     sample_input_file.touch(exist_ok=True)
 
     # Create a solution file using the template
-    if not solution_file.exists():
-        template_file = Path(__file__).parent / TEMPLATE_NAME
-        template = template_file.read_text(encoding="utf-8")
-        solution_file.write_text(
-            template.format(
-                year=args.year,
-                day=args.day,
-                sample_input_name=get_sample_input_name(day_prefix, "{sample_num}"),
-                input_name=get_input_name(day_prefix),
-            ),
-            encoding="utf-8",
-        )
-        print(f"Created -> {solution_file.relative_to(ROOT)}")
-    else:
-        print(f"Skipped -> {solution_file.relative_to(ROOT)} (already exists)")
+    solution_file = get_or_create_solution_file(solution_file, args, day_prefix)
+
     return solution_file, sample_input_file, input_file
+
+
+def get_or_create_solution_file(solution_file: Path, args, day_prefix) -> Path:
+    """Returns the existing solution file if it exists, or create a new one
+    from file from the template."""
+    if solution_file.exists():
+        print(f"Skipped -> {solution_file.relative_to(ROOT)} (already exists)")
+        return solution_file
+
+    template_file = Path(__file__).parent / TEMPLATE_NAME
+    template = Template(template_file.read_text(encoding="utf-8"))
+    sample_prefix = get_sample_input_name(day_prefix)
+    sample_suffix = "{sample_num}"
+    solution_file.write_text(
+        template.substitute(
+            year=args.year,
+            day=args.day,
+            sample_prefix=sample_prefix,
+            sample_suffix=sample_suffix,
+            input_name=get_input_name(day_prefix),
+        ),
+        encoding="utf-8",
+    )
+    print(f"Created -> {solution_file.relative_to(ROOT)}")
+    return solution_file
 
 
 def load_session() -> str | None:
