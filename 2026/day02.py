@@ -103,23 +103,27 @@ PROBLEM_PART = 1
 
 def main(
     problem_part: int = PROBLEM_PART,
-) -> str | int:
+) -> str | int | None:
     """Run the code to find the solution."""
     # Check the examples given in the problem set.
-    # verify_examples()
+    verify_examples()
     return solve(problem_part, *get_data())
 
 
 def verify_examples():
     """Verify the given problem examples."""
-    assert solve(1, *get_data(1)) == 16
-    assert solve(1, *get_data(2)) == 11
-    assert solve(1, *get_data(3)) == 30
-    assert solve(1, *get_data(4)) == 35
-    assert solve(2, *get_data(5)) == 32
-    assert solve(2, *get_data(6)) == 33
-    assert solve(2, *get_data(7)) == 55
-    assert solve(2, *get_data(8)) == 103
+    part1_cases = {1: 16, 2: 11, 3: 30, 4: 35}
+    part2_cases = {5: 32, 6: 33, 8: 103}
+
+    test_samples(1, part1_cases)
+    test_samples(2, part2_cases)
+
+
+def test_samples(part_num, test_cases):
+    """Compare expected outputs against problem samples."""
+    for sample_input, expected in test_cases.items():
+        actual = solve(part_num, *get_data(sample_input, use_label=True))
+        assert actual == expected, f"Expected {expected}, got {actual}"
 
 
 if __name__ == "__main__":

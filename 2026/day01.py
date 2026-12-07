@@ -4,13 +4,15 @@ Advent of Code 2026 - Day 1
 https://adventofcode.com/2026/day/1
 """
 
-from pathlib import Path
 from collections import Counter
 import math
+from utils.file_io import get_data
 
 
-def solve(data, problem_part):
-    """Process the data for the problem."""
+def solve(problem_part: int, data: list[str], data_label: str | None = None) -> int:
+    """Solve the day's Advent of Code problem."""
+    if data_label:
+        print(f"Running Part {problem_part} ({data_label})...")
     if problem_part == 1:
         return part1(data)
     return part2(data)
@@ -37,22 +39,15 @@ def part2(data):
 
 
 ########### SCRIPT EXECUTION ###########
-
-INPUT_DIR = Path(__file__).parent / "input"
-
 PROBLEM_PART = 2
 SAMPLE_NUM = 0  # Set to none for actual input, otherwise can reference
 # sample2.txt or others as needed.
 
 
-def main(problem_part=PROBLEM_PART, sample_num=SAMPLE_NUM, input_dir=INPUT_DIR):
-    """Load the chosen input file and run the requested puzzle part."""
-    filename = f"day01_sample{sample_num}.txt" if sample_num else "day01_input.txt"
-    data = (input_dir / filename).read_text(encoding="utf-8").strip().splitlines()
+def main(problem_part=PROBLEM_PART, sample_num=SAMPLE_NUM):
+    """Run the code to find the solution."""
 
-    label = f"sample {sample_num}" if sample_num else "personalized"
-    print(f"Running Part {problem_part} ({label}):")
-    return solve(data, problem_part)
+    return solve(problem_part, *get_data(sample_num=sample_num))
 
 
 if __name__ == "__main__":

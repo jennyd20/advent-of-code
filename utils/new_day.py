@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Scaffold a new Advent of Code day and fetch puzzle input."""
 
 # Written with help from Google AI Assistant
@@ -13,7 +14,7 @@ from pathlib import Path
 from string import Template
 
 from utils import link_inputs as link
-from utils.file_io import get_input_name, get_sample_input_name
+from utils.file_io import get_day_input_dir, get_input_name, get_sample_input_name
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_NAME = "solution.py.template"
@@ -32,8 +33,10 @@ def main() -> None:
     link.main()
     input_dir.mkdir(parents=True, exist_ok=True)
 
-    # Set the prefix for the day's files
+    # Set the prefix and input folder for the day's files
     day_prefix = f"day{args.day:02d}"
+    input_dir = get_day_input_dir(year_dir, day_prefix, use_subdir=not args.flat)
+    input_dir.mkdir(parents=True, exist_ok=True)
 
     # Create the solution and input files
     files = create_files(args, year_dir, input_dir, day_prefix)
@@ -51,6 +54,11 @@ def parse_args():
         "day", type=int, nargs="?", default=now.day, help="Puzzle day (1-25)"
     )
     parser.add_argument("-y", "--year", type=int, default=now.year, help="Puzzle year")
+    parser.add_argument(
+        "--flat",
+        action="store_true",
+        help="Store input files directly in <year>/input/ instead of <year>/input/dayXX/",
+    )
     return parser.parse_args()
 
 
