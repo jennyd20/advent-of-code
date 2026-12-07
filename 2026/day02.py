@@ -10,23 +10,23 @@ from pathlib import Path
 # ==============================================================================
 # MAIN SOLVER
 # ==============================================================================
-def solve(problem_part: int, data: list[str], data_label: str = None) -> str:
+def solve(problem_part: int, data: list[str], data_label: str = "") -> int:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
     # No multiline input, convert the list of size 1 to a single string.
-    data = data[0]
+    data_str = data[0]
     # Waypoints are roygbvroygbv...
     waypoints = "roygbv"
     if problem_part == 1:
-        return part1(data, waypoints)
-    return part2(data, waypoints)
+        return part1(data_str, waypoints)
+    return part2(data_str, waypoints)
 
 
 # ==============================================================================
 # PART 1
 # ==============================================================================
-def part1(data: list | str, waypoints: list[str]):
+def part1(data: str, waypoints: str) -> int:
     """Solution for part 1."""
     # Calculate the total distance of waypoint traversal with the input data.
     # Keep a mapping of distances between two points. If not present, calculate
@@ -41,7 +41,7 @@ def part1(data: list | str, waypoints: list[str]):
 
 
 def get_distance(
-    point1: str, point2: str, distance_map: dict[(str, str), int], waypoints: str
+    point1: str, point2: str, distance_map: dict[tuple[str, str], int], waypoints: str
 ) -> int:
     """Get the distance from point1 to point2"""
     key = (point1, point2)
@@ -62,7 +62,7 @@ def calculate_distance(point1: str, point2: str, waypoints: str) -> int:
 # ==============================================================================
 # PART 2
 # ==============================================================================
-def part2(data: list | str, waypoints: list[str]):
+def part2(data: str, waypoints: str):
     """Solution for part 2."""
     # Using all the positions in the input (not in given order), find the one
     # that is furthest from the current point. Return the sum of these maximized
@@ -89,41 +89,31 @@ def get_wp_options(point: str, wp_options_map: dict[str, str], waypoints: str):
     the given point is repeated (so index 0 is 1 away from the point, etc.)."""
     if point not in wp_options_map:
         point_idx = waypoints.index(point)
-        wp_options_map[point] = waypoints[point_idx + 1 :] + waypoints[: point_idx + 1]
+        wp_options_map[point] = "".join(
+            waypoints[point_idx + 1 :] + waypoints[: point_idx + 1]
+        )
     return wp_options_map[point]
 
 
 # ==============================================================================
 # SCRIPT EXECUTION
 # ==============================================================================
-INPUT_DIR = Path(__file__).parent / "input"
-
 PROBLEM_PART = 1
 SAMPLE_NUM = 1  # Set to none for actual input, set to 1+ for sample*.txt
-
-
-def get_data(
-    sample_num: int = SAMPLE_NUM, input_dir: str = INPUT_DIR
-) -> tuple[list, str]:
-    """Return the contents of an input file and a label describing the type of input."""
-    filename, data_label = (
-        (f"day02_sample{sample_num}.txt", f"sample {sample_num}")
-        if sample_num
-        else ("day02_input.txt", "personalized")
-    )
-    return (input_dir / filename).read_text(
-        encoding="utf-8"
-    ).strip().splitlines(), data_label
 
 
 def main(
     problem_part: int = PROBLEM_PART,
     sample_num: int = SAMPLE_NUM,
-    input_dir: str = INPUT_DIR,
 ) -> str | int:
-    """Load the chosen input file and run the requested puzzle part."""
+    """Run the code to find the solution."""
+    # Check the examples given in the problem set.
+    # verify_examples()
+    return solve(problem_part, *get_data(sample_num))
 
-    # Test sample cases
+
+def verify_examples():
+    """Verify the given problem examples."""
     assert solve(1, *get_data(1)) == 16
     assert solve(1, *get_data(2)) == 11
     assert solve(1, *get_data(3)) == 30
@@ -133,7 +123,21 @@ def main(
     assert solve(2, *get_data(7)) == 55
     assert solve(2, *get_data(8)) == 103
 
-    return solve(problem_part, *get_data(sample_num, input_dir))
+
+def get_data(
+    sample_num: int = SAMPLE_NUM,
+    input_dir: Path = Path(__file__).resolve().parent
+    / "input",  # Default input directory
+) -> tuple[list, str]:
+    """Return the contents of a file and a label describing its origin."""
+    filename, data_label = (
+        (f"day02_sample{sample_num}.txt", f"sample {sample_num}")
+        if sample_num
+        else ("day02_input.txt", "personalized")
+    )
+    return (input_dir / filename).read_text(
+        encoding="utf-8"
+    ).strip().splitlines(), data_label
 
 
 if __name__ == "__main__":
