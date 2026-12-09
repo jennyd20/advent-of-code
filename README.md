@@ -33,6 +33,8 @@ This repository also uses a shared `utils` package across solution scripts, inst
 
    > **VS Code Tip:** Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`), run **Python: Select Interpreter**, and choose the `.venv` environment so VS Code's Play button, debugger, and new terminals automatically use it.
 
+   > **Testing:** If running the tests, also run `pip install pytest`
+
    _(Note: Using `-e` links the `utils/` folder directly, so edits to utility modules take effect immediately without reinstalling.)_
 
 3. **Clone your personal inputs repository into `inputs-repo`:**

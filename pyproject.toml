@@ -5,8 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aoc-utils"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pylint"]
 
 [tool.setuptools]
 packages = ["utils"]
+
+[tool.pylint.basic]
+no-docstring-rgx = "^(_|test_)"
+
+[tool.pylint.messages_control]
+disable = ["missing-module-docstring"]
