@@ -27,7 +27,7 @@ def main() -> None:
     args = parse_args()
 
     # Set up year folder and link <year>/input -> inputs-repo/<year>
-    year_dir = ROOT / str(args.year)
+    year_dir = ROOT / f"aoc_{args.year}"
     input_dir = year_dir / INPUT_FOLDER
     year_dir.mkdir(parents=True, exist_ok=True)
     link.main()
@@ -57,7 +57,7 @@ def parse_args():
     parser.add_argument(
         "--flat",
         action="store_true",
-        help="Store input files directly in <year>/input/ instead of <year>/input/dayXX/",
+        help="Store input files directly in aoc_<year>/input/ instead of aoc_<year>/input/dayXX/",
     )
     return parser.parse_args()
 
