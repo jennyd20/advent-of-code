@@ -4,7 +4,7 @@ Advent of Code 2026 - Day 2
 https://adventofcode.com/2026/day/2
 """
 
-from utils.file_io import get_data
+from utils.aoc_helpers import get_data, solve_samples
 
 
 # ==============================================================================
@@ -17,61 +17,60 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
     # No multiline input, convert the list of size 1 to a single string.
     data_str = data[0]
     # Waypoints are roygbvroygbv...
-    waypoints = "roygbv"
     if problem_part == 1:
-        return part1(data_str, waypoints)
-    return part2(data_str, waypoints)
+        return part1(data_str)
+    return part2(data_str)
 
 
 # ==============================================================================
 # PART 1
 # ==============================================================================
-def part1(data: str, waypoints: str) -> int:
+def part1(data: str) -> int:
     """Solution for part 1."""
     # Calculate the total distance of waypoint traversal with the input data.
     # Keep a mapping of distances between two points. If not present, calculate
     # and add it.
     distance_map = {}
-    current_wp = waypoints[0]
+    current_wp = WAYPOINTS[0]
     total_distance = 0
     for next_wp in data:
-        total_distance += get_distance(current_wp, next_wp, distance_map, waypoints)
+        total_distance += get_distance(current_wp, next_wp, distance_map)
         current_wp = next_wp
     return total_distance
 
 
 def get_distance(
-    point1: str, point2: str, distance_map: dict[tuple[str, str], int], waypoints: str
+    point1: str, point2: str, distance_map: dict[tuple[str, str], int]
 ) -> int:
     """Get the distance from point1 to point2"""
     key = (point1, point2)
     # Add it to the dictionary map if it isn't already there.
     if key not in distance_map:
-        distance_map[key] = calculate_distance(point1, point2, waypoints)
+        distance_map[key] = calculate_distance(point1, point2)
     return distance_map[key]
 
 
-def calculate_distance(point1: str, point2: str, waypoints: str) -> int:
+def calculate_distance(point1: str, point2: str) -> int:
     """Return the distance (number of steps) from point1 to point2."""
-    p1_idx = waypoints.index(point1)
-    p2_idx = waypoints.index(point2)
-    n = len(waypoints)
+    p1_idx = WAYPOINTS.index(point1)
+    p2_idx = WAYPOINTS.index(point2)
+    n = len(WAYPOINTS)
     return n if p1_idx == p2_idx else (p2_idx - p1_idx) % n
 
 
 # ==============================================================================
 # PART 2
 # ==============================================================================
-def part2(data: str, waypoints: str):
+def part2(data: str):
     """Solution for part 2."""
     # Using all the positions in the input (not in given order), find the one
     # that is furthest from the current point. Return the sum of these maximized
     # values.
     wp_options_map = {}
-    current_wp = waypoints[0]
+    current_wp = WAYPOINTS[0]
     total_distance = 0
     while len(data) > 0:
-        wp_options = get_wp_options(current_wp, wp_options_map, waypoints)
+        wp_options = get_wp_options(current_wp, wp_options_map)
         for i in range(len(wp_options) - 1, -1, -1):
             next_wp = wp_options[i]
             match_idx = data.find(next_wp)
@@ -84,13 +83,13 @@ def part2(data: str, waypoints: str):
     return total_distance
 
 
-def get_wp_options(point: str, wp_options_map: dict[str, str], waypoints: str):
+def get_wp_options(point: str, wp_options_map: dict[str, str]):
     """For a given waypoint, return a string of following waypoints up until
     the given point is repeated (so index 0 is 1 away from the point, etc.)."""
     if point not in wp_options_map:
-        point_idx = waypoints.index(point)
+        point_idx = WAYPOINTS.index(point)
         wp_options_map[point] = "".join(
-            waypoints[point_idx + 1 :] + waypoints[: point_idx + 1]
+            WAYPOINTS[point_idx + 1 :] + WAYPOINTS[: point_idx + 1]
         )
     return wp_options_map[point]
 
@@ -100,30 +99,21 @@ def get_wp_options(point: str, wp_options_map: dict[str, str], waypoints: str):
 # ==============================================================================
 PROBLEM_PART = 1
 
+# Puzzle constants
+WAYPOINTS = "roygbv"
 
-def main(
-    problem_part: int = PROBLEM_PART,
-) -> str | int | None:
+
+def main() -> int | str | None:
     """Run the code to find the solution."""
-    # Check the examples given in the problem set.
-    verify_examples()
-    return solve(problem_part, *get_data())
+    test_problem_samples()
+    return solve(PROBLEM_PART, *get_data())
 
 
-def verify_examples():
+def test_problem_samples():
     """Verify the given problem examples."""
     part1_cases = {1: 16, 2: 11, 3: 30, 4: 35}
     part2_cases = {5: 32, 6: 33, 8: 103}
-
-    test_samples(1, part1_cases)
-    test_samples(2, part2_cases)
-
-
-def test_samples(part_num, test_cases):
-    """Compare expected outputs against problem samples."""
-    for sample_input, expected in test_cases.items():
-        actual = solve(part_num, *get_data(sample_input, use_label=True))
-        assert actual == expected, f"Expected {expected}, got {actual}"
+    solve_samples(solve, part1_cases, part2_cases)
 
 
 if __name__ == "__main__":

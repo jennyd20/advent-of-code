@@ -14,7 +14,7 @@ from pathlib import Path
 from string import Template
 
 from utils import link_inputs as link
-from utils.file_io import get_day_input_dir, get_input_name, get_sample_input_name
+from utils.aoc_helpers import get_day_input_dir, get_input_name, get_sample_input_name
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_NAME = "solution.py.template"

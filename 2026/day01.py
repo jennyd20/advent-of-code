@@ -6,7 +6,7 @@ https://adventofcode.com/2026/day/1
 
 from collections import Counter
 import math
-from utils.file_io import get_data
+from utils.aoc_helpers import get_data
 
 
 def solve(problem_part: int, data: list[str], data_label: str | None = None) -> int:
@@ -44,10 +44,10 @@ SAMPLE_NUM = 0  # Set to none for actual input, otherwise can reference
 # sample2.txt or others as needed.
 
 
-def main(problem_part=PROBLEM_PART, sample_num=SAMPLE_NUM):
+def main() -> int | str | None:
     """Run the code to find the solution."""
 
-    return solve(problem_part, *get_data(sample_num=sample_num))
+    return solve(PROBLEM_PART, *get_data(SAMPLE_NUM))
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Advent of Code $year - Day $day
-https://adventofcode.com/{year}/day/{day}
+https://adventofcode.com/$year/day/$day
 """
 
-from utils.file_io import get_data
+from utils.aoc_helpers import get_data, solve_samples
 
 
 # ==============================================================================
@@ -12,7 +12,7 @@ from utils.file_io import get_data
 # ==============================================================================
 def solve(
     problem_part: int, data: list[str], data_label: str | None = None
-) -> str | int:
+) -> int | str:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
@@ -24,7 +24,7 @@ def solve(
 # ==============================================================================
 # PART 1
 # ==============================================================================
-def part1(data: list | str) -> str | int:
+def part1(data: list | str) -> int | str:
     """Solution for part 1."""
     _ = data
     return 0
@@ -33,7 +33,7 @@ def part1(data: list | str) -> str | int:
 # ==============================================================================
 # PART 2
 # ==============================================================================
-def part2(data: list | str) -> str | int:
+def part2(data: list | str) -> int | str:
     """Solution for part 2."""
     _ = data
     return 0
@@ -44,20 +44,23 @@ def part2(data: list | str) -> str | int:
 # ==============================================================================
 PROBLEM_PART = 1
 
+# Puzzle constants
+TREE = "#"
 
-def main(
-    problem_part: int = PROBLEM_PART,
-) -> str | int:
+
+def main() -> int | str | None:
     """Run the code to find the solution."""
-    # Check the examples given in the problem set.
-    # verify_examples()
-
-    return solve(problem_part, *get_data())
+    test_problem_samples()
+    return solve(PROBLEM_PART, *get_data())
 
 
-def verify_examples() -> None:
+def test_problem_samples() -> None:
     """Verify the given problem examples."""
-    # assert solve(1, *get_data(1)) == 1
+    # Cases are built as a dictionary of [sample number, expected answer].
+    # For example: {2: 3, 3: 2, 4: 5, 5: 4}
+    part1_cases = {}
+    part2_cases = {}
+    solve_samples(solve, part1_cases, part2_cases)
 
 
 if __name__ == "__main__":
