@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Scaffold a new Advent of Code day and fetch puzzle input."""
+"""Scaffold a new Advent of Code day and fetch puzzle input.
 
-# Written with help from Google AI Assistant
+Written with help from Google AI Assistant.
+"""
 
 import argparse
 import os
@@ -57,20 +58,26 @@ def parse_args():
     parser.add_argument(
         "--flat",
         action="store_true",
-        help="Store input files directly in aoc_<year>/input/ instead of aoc_<year>/input/dayXX/",
+        help=(
+            "Store input files directly in aoc_<year>/input/ instead of "
+            "aoc_<year>/input/dayXX/"
+        ),
     )
     return parser.parse_args()
 
 
 def create_files(args, year_dir, input_dir, day_prefix):
-    """Create the solution file, file for the sample input, and file for personal input."""
+    """Create necessary files.
 
+    Create the solution file, file for the sample input, and file for personal input
+    data.
+    """
     sample_input_file = input_dir / get_sample_input_name(day_prefix, 1)
     input_file = input_dir / get_input_name(day_prefix)
     solution_file = year_dir / f"{day_prefix}.py"
 
-    # Create the personal input file and attempt to pull the info from the
-    # Advent of Code website
+    # Create the personal input file and attempt to pull the info from the Advent of
+    # Code website
     if not input_file.exists() or input_file.stat().st_size == 0:
         fetch_input_from_website(args.year, args.day, input_file)
     else:
@@ -86,8 +93,11 @@ def create_files(args, year_dir, input_dir, day_prefix):
 
 
 def get_or_create_solution_file(solution_file: Path, args) -> Path:
-    """Returns the existing solution file if it exists, or create a new one
-    from file from the template."""
+    """Gets or creates the solution file based on the template.
+
+    Returns the existing solution file if it exists, or create a new one from file from
+    the template if it doesn't.
+    """
     if solution_file.exists():
         print(f"Skipped -> {solution_file.relative_to(ROOT)} (already exists)")
         return solution_file

@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""
-Advent of Code 2026 - Day 5
+"""Advent of Code 2026 - Day 5.
+
 https://adventofcode.com/2026/day/5
 """
 
 import itertools
+
 from utils.aoc_helpers import get_data, solve_samples
 
 
-# ==============================================================================
-# MAIN SOLVER
-# ==============================================================================
-def solve(part: int, data: list[str], data_label: str | None = None) -> int | str:
+# ======================================================================================
+# MAIN_SOLVER
+# ======================================================================================
+def solve(part: int, data: list[str], data_label: str | None = None) -> int | None:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {part} ({data_label})...")
@@ -23,18 +24,17 @@ def solve(part: int, data: list[str], data_label: str | None = None) -> int | st
 def calculate_total(part: int, buttons: list[str]) -> int:
     """Calculate the total sum of values from the available buttons."""
     all_values = set("0")
-    unchecked_values = set(all_values)  # Value starts at 0
-    # Iterator length changes from part1 and part2
+    unchecked_values = set(all_values)  # Value starts at 0 Iterator length changes from
+    # part1 and part2
     button_iterator = range(3) if part == 1 else itertools.count(1)
 
     for _ in button_iterator:
-        # Apply all buttons to the set of numbers that have not yet been
-        # checked.
+        # Apply all buttons to the set of numbers that have not yet been checked.
         returned_values = generate_new_values(unchecked_values, buttons, part)
         # Check to see if there were any new numbers generated
         new_nums = returned_values - all_values
-        # If there are new numbers, save them for the next iteration. Add all
-        # new values to the list of values to sum.
+        # If there are new numbers, save them for the next iteration. Add all new values
+        # to the list of values to sum.
         if len(new_nums) != 0:
             unchecked_values = new_nums
             all_values |= new_nums
@@ -46,15 +46,19 @@ def calculate_total(part: int, buttons: list[str]) -> int:
 def generate_new_values(
     unchecked_nums: set[str], buttons: list[str], part: int
 ) -> set[str]:
-    """Using the set of numbers that haven't had a button applied to them, get
-    the list of values generated when they have been button-ed."""
+    """Generate new values.
+
+    Using the set of numbers that haven't had a button applied to them, get the list of
+    new values generated when they have been button-ed.
+    """
+    PART2 = 2
+    PART2_MAX_DIGITS = 4
     values = set()
     for num in unchecked_nums:
         for button in buttons:
             new_value = push_button(num, button)
-            # Don't include values if running part 2 and the value is more than
-            # 4 digits.
-            if not (part == 2 and len(new_value) > 4):
+            # Don't include values if it's part 2 and the value is more than 4 digits.
+            if not (part == PART2 and len(new_value) > PART2_MAX_DIGITS):
                 values.add(new_value)
     return values
 
@@ -91,13 +95,13 @@ def push_button(val: str, button: str) -> str:
     return new_val if len(new_val) > 0 else "0"
 
 
-# ==============================================================================
+# ======================================================================================
 # SCRIPT EXECUTION
-# ==============================================================================
+# ======================================================================================
 SOLVE_PART = 2
 
 
-def main() -> int | str | None:
+def main() -> int | None:
     """Run the code to find the solution."""
     test_problem_samples()
     return solve(SOLVE_PART, *get_data())
@@ -115,7 +119,7 @@ if __name__ == "__main__":
     print(main())
 
 
-# ==============================================================================
+# ======================================================================================
 # NOTES
 # ==============================================================================
 # First approach was to generate each button combination and then get the values

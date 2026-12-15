@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""
-Advent of Code 2026 - Day 4
+"""Advent of Code 2026 - Day 4.
+
 https://adventofcode.com/2026/day/4
 """
 
 from utils.aoc_helpers import get_data, solve_samples
 
 
-# ==============================================================================
+# ======================================================================================
 # MAIN SOLVER
-# ==============================================================================
-def solve(
-    problem_part: int, data: list[str], data_label: str | None = None
-) -> int | str:
+# ======================================================================================
+def solve(problem_part: int, data: list[str], data_label: str | None = None) -> int:
     """Solve the day's Advent of Code problem."""
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
@@ -22,18 +20,20 @@ def solve(
     return num_instructions("".join(data))
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 1
-# ==============================================================================
-def part1(data: list | str) -> int | str:
+# ======================================================================================
+def part1(data: list | str) -> int:
     """Solution for part 1."""
     debug_print()
     return sum(num_instructions(i) for i in data)
 
 
 def num_instructions(line: str) -> int:
-    """Get the minimum number of characters (instructions) needed to print the
-    line when that sequence is repeated."""
+    """Get the minimum number of instructions needed to print the line.
+
+    The sequence of characters repeats.
+    """
     # Find the smallest repeating substring starting at the first character
     debug_print(f"Input: {line}")
     instructions = ""
@@ -42,9 +42,7 @@ def num_instructions(line: str) -> int:
         if check_instructions(instructions, line[idx + 1 :]):
             debug_print(f"Success with {instructions=}")
             return len(instructions)
-    raise ValueError(
-        "There's a bug here: for some reason the whole string isn't a subset of itself..."
-    )
+    raise ValueError("The string isn't a subset of itself")
 
 
 def check_instructions(instructions: str, barcode: str) -> bool:
@@ -54,10 +52,10 @@ def check_instructions(instructions: str, barcode: str) -> bool:
         debug_print(f"{barcode_idx=}, {barcode_color=}")
         instruction_idx = barcode_idx % len(instructions)
         instruction_color = instructions[instruction_idx]
-        # In the case the colors do not match, check if either is illegible. If
-        # the barcode is illegible, it is a match by default. If the instruction
-        # is illegible, update it to match the barcode and keep going. Only fail
-        # if neither of those conditions are true.
+        # In the case the colors do not match, check if either is illegible. If the
+        # barcode is illegible, it is a match by default. If the instruction is
+        # illegible, update it to match the barcode and keep going. Only fail if neither
+        # of those conditions are true.
         if instruction_color != barcode_color:
             if instruction_color == ILLEGIBLE:
                 debug_print(
@@ -76,18 +74,18 @@ def check_instructions(instructions: str, barcode: str) -> bool:
     return True
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 2
-# ==============================================================================
-def part2(data: list | str) -> int | str:
+# ======================================================================================
+def part2(data: list | str) -> int:
     """Solution for part 2."""
     _ = data
     return 0
 
 
-# ==============================================================================
+# ======================================================================================
 # SCRIPT EXECUTION
-# ==============================================================================
+# ======================================================================================
 PROBLEM_PART = 2
 ENABLE_DEBUG_PRINT = False
 
@@ -96,7 +94,7 @@ BARCODE_COLORS = "roygbv"
 ILLEGIBLE = "?"
 
 
-def main() -> int | str | None:
+def main() -> int | None:
     """Run the code to find the solution."""
     test_problem_samples()
     return solve(PROBLEM_PART, *get_data())

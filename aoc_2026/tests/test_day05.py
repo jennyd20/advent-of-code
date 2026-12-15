@@ -2,9 +2,8 @@
 
 import aoc_2026.day05 as x
 
-# ==============================================================================
-# BUTTON PUSHING
-# ==============================================================================
+# ============================================================================== BUTTON
+# PUSHING ==============================================================================
 # Append
 val = "3"
 val = x.push_button(val, "[0]")
@@ -45,7 +44,7 @@ try:
     val = "5"
     val = x.push_button(val, "[/0]")
     assert val == "5"
-except ZeroDivisionError as e:
+except ZeroDivisionError as _:
     errors.append("This is fine.")
 assert len(errors) == 1
 

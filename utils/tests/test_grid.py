@@ -1,4 +1,7 @@
-"""Test the utils/grid.py module. Written by Google Gemini."""
+"""Test the utils/grid.py module.
+
+Written primarily by Google Gemini.
+"""
 
 import pytest
 
@@ -13,12 +16,12 @@ from utils.grid import (
     Trajectory,
 )
 
-# ---------------------------------------------------------------------------
+
+# --------------------------------------------------------------------------------------
 # Grid Tests
-# ---------------------------------------------------------------------------
-
-
-def test_grid_create_from_string_and_list() -> None:
+# --------------------------------------------------------------------------------------
+def test_grid_creation() -> None:
+    """Test grid creation."""
     raw = "123\n456"
     g_str = Grid.create_from_input(raw, convert_type=int)
     g_list = Grid.create_from_input(["123", "456"], convert_type=int)
@@ -29,8 +32,6 @@ def test_grid_create_from_string_and_list() -> None:
     assert g_list.items == g_str.items
     assert repr(g_str) == "Grid of size 2, 3"
 
-
-def test_grid_empty_input() -> None:
     g = Grid.create_from_input("")
     assert g.max_rows == 0
     assert g.max_cols == 0
@@ -38,6 +39,7 @@ def test_grid_empty_input() -> None:
 
 
 def test_grid_contains_and_bounds() -> None:
+    """Test grid contains and bounds."""
     g = Grid.create_from_input(["ab", "cd"])
 
     assert Position(0, 0) in g
@@ -49,6 +51,7 @@ def test_grid_contains_and_bounds() -> None:
 
 
 def test_grid_getitem_and_setitem() -> None:
+    """Test grid get and set items."""
     g = Grid.create_from_input(["ab", "cd"])
 
     assert g[Position(0, 1)] == "b"
@@ -67,6 +70,7 @@ def test_grid_getitem_and_setitem() -> None:
 
 
 def test_grid_iteration_and_queries() -> None:
+    """Test grid iteration."""
     g = Grid.create_from_input(["#.#", "..#"])
 
     assert list(g) == [
@@ -79,7 +83,11 @@ def test_grid_iteration_and_queries() -> None:
     ]
     assert g.get_unique_values() == {"#", "."}
     assert g.find_first(".") == Position(0, 1)
-    assert g.get_positions("#") == {Position(0, 0), Position(0, 2), Position(1, 2)}
+    assert g.get_positions("#") == {
+        Position(0, 0),
+        Position(0, 2),
+        Position(1, 2),
+    }
     assert g.value_map() == {
         "#": {Position(0, 0), Position(0, 2), Position(1, 2)},
         ".": {Position(0, 1), Position(1, 0), Position(1, 1)},
@@ -97,11 +105,9 @@ def test_grid_set_positions() -> None:
     assert g.get_positions("O") == targets
 
 
-# ---------------------------------------------------------------------------
+# --------------------------------------------------------------------------------------
 # Position Tests
-# ---------------------------------------------------------------------------
-
-
+# --------------------------------------------------------------------------------------
 def test_position_step_and_follow() -> None:
     pos = Position(2, 3)
     assert repr(pos) == "(2, 3)"
@@ -125,14 +131,24 @@ def test_position_cardinal_neighbors() -> None:
     }
 
 
-# ---------------------------------------------------------------------------
+def test_position_get_trajectory() -> None:
+    pos = Position(5, 5)
+    assert pos.get_trajectory(Position(0, 0)) == Trajectory(-5, -5)
+    assert pos.get_trajectory(Position(10, 9)) == Trajectory(5, 4)
+    assert pos.get_trajectory(Position(-2, 6)) == Trajectory(-7, 1)
+
+
+# --------------------------------------------------------------------------------------
 # Direction Tests
-# ---------------------------------------------------------------------------
-
-
+# --------------------------------------------------------------------------------------
 def test_direction_classification_and_constants() -> None:
     assert len(DIRECTIONS) == 8
-    assert CARDINAL_DIRECTIONS == {Direction.N, Direction.E, Direction.S, Direction.W}
+    assert CARDINAL_DIRECTIONS == {
+        Direction.N,
+        Direction.E,
+        Direction.S,
+        Direction.W,
+    }
     assert DIAGONAL_DIRECTIONS == {
         Direction.NE,
         Direction.SE,
@@ -153,14 +169,33 @@ def test_direction_rotate_orthogonal_and_eighth() -> None:
     assert Direction.NW.rotate(clockwise=True, orthogonal=False) == Direction.N
 
 
-# ---------------------------------------------------------------------------
+# --------------------------------------------------------------------------------------
 # Trajectory & Cursor Tests
-# ---------------------------------------------------------------------------
-
-
+# --------------------------------------------------------------------------------------
 def test_trajectory_repr() -> None:
     tj = Trajectory(-1, 3)
     assert repr(tj) == "Δ(-1, 3)"
+
+
+def test_get_trajectory() -> None:
+    tj = Trajectory(-4, -6)
+    assert tj.get_trajectory() == (-4, -6)
+
+
+def test_trajectory_rotate_clockwise() -> None:
+    tj = Trajectory(2, -1)
+    assert (tj := tj.rotate()) == (-1, -2)
+    assert (tj := tj.rotate()) == (-2, 1)
+    assert (tj := tj.rotate()) == (1, 2)
+    assert (tj := tj.rotate()) == (2, -1)
+
+
+def test_trajectory_rotate_counterclockwise() -> None:
+    tj = Trajectory(-3, -4)
+    assert (tj := tj.rotate(False)) == (4, -3)
+    assert (tj := tj.rotate(False)) == (3, 4)
+    assert (tj := tj.rotate(False)) == (-4, 3)
+    assert (tj := tj.rotate(False)) == (-3, 4)
 
 
 def test_cursor_validation_and_repr() -> None:

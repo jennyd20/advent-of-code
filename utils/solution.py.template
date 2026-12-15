@@ -1,63 +1,62 @@
 #!/usr/bin/env python3
-"""
-Advent of Code $year - Day $day
+"""Advent of Code $year - Day $day.
+
 https://adventofcode.com/$year/day/$day
 """
+
+from typing import Any
 
 from utils.aoc_helpers import get_data, solve_samples
 
 
-# ==============================================================================
+# ======================================================================================
 # MAIN SOLVER
-# ==============================================================================
-def solve(
-    problem_part: int, data: list[str], data_label: str | None = None
-) -> int | str:
+# ======================================================================================
+def solve(part: int, data: list[str], data_label: str | None = None) -> int | str:
     """Solve the day's Advent of Code problem."""
     if data_label:
-        print(f"Running Part {problem_part} ({data_label})...")
-    if problem_part == 1:
+        print(f"Running Part {part} ({data_label})...")
+    if part == 1:
         return part1(data)
     return part2(data)
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 1
-# ==============================================================================
+# ======================================================================================
 def part1(data: list | str) -> int | str:
     """Solution for part 1."""
     _ = data
     return 0
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 2
-# ==============================================================================
+# ======================================================================================
 def part2(data: list | str) -> int | str:
     """Solution for part 2."""
     _ = data
     return 0
 
 
-# ==============================================================================
+# ======================================================================================
 # SCRIPT EXECUTION
-# ==============================================================================
-PROBLEM_PART = 1
+# ======================================================================================
+SOLVE_PART = 1
 
-# Puzzle constants
-TREE = "#"
+# Puzzle constants PUZZLE_THING = "thing"
 
 
-def main() -> int | str | None:
+def main() -> Any:
     """Run the code to find the solution."""
     test_problem_samples()
-    return solve(PROBLEM_PART, *get_data())
+    return solve(SOLVE_PART, *get_data())
 
 
 def test_problem_samples() -> None:
     """Verify the given problem examples."""
-    # Cases are built as a dictionary of [sample number, expected answer].
-    # For example: {2: 3, 3: 2, 4: 5, 5: 4}
+    # Cases are built as a dictionary of [sample_number: expected_answer].
+    # Example - {2: 3, 3: 2, 4: 5, 5: 4}
     part1_cases = {}
     part2_cases = {}
     solve_samples(solve, part1_cases, part2_cases)

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""
-Advent of Code 2026 - Day 2
+"""Advent of Code 2026 - Day 2.
+
 https://adventofcode.com/2026/day/2
 """
 
 from utils.aoc_helpers import get_data, solve_samples
 
 
-# ==============================================================================
+# ======================================================================================
 # MAIN SOLVER
-# ==============================================================================
+# ======================================================================================
 def solve(problem_part: int, data: list[str], data_label: str | None = None) -> int:
     """Solve the day's Advent of Code problem."""
     if data_label:
@@ -22,14 +22,15 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
     return part2(data_str)
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 1
-# ==============================================================================
+# ======================================================================================
 def part1(data: str) -> int:
-    """Solution for part 1."""
-    # Calculate the total distance of waypoint traversal with the input data.
-    # Keep a mapping of distances between two points. If not present, calculate
-    # and add it.
+    """Solution for part 1.
+
+    Calculate the total distance of waypoint traversal with the input data. Keep a map
+    of distances between two points. If not present, calculate and add it.
+    """
     distance_map = {}
     current_wp = WAYPOINTS[0]
     total_distance = 0
@@ -42,7 +43,7 @@ def part1(data: str) -> int:
 def get_distance(
     point1: str, point2: str, distance_map: dict[tuple[str, str], int]
 ) -> int:
-    """Get the distance from point1 to point2"""
+    """Get the distance from point1 to point2."""
     key = (point1, point2)
     # Add it to the dictionary map if it isn't already there.
     if key not in distance_map:
@@ -58,14 +59,15 @@ def calculate_distance(point1: str, point2: str) -> int:
     return n if p1_idx == p2_idx else (p2_idx - p1_idx) % n
 
 
-# ==============================================================================
+# ======================================================================================
 # PART 2
-# ==============================================================================
+# ======================================================================================
 def part2(data: str):
-    """Solution for part 2."""
-    # Using all the positions in the input (not in given order), find the one
-    # that is furthest from the current point. Return the sum of these maximized
-    # values.
+    """Solution for part 2.
+
+    Using all the positions in the input (not in given order), find the one that is
+    furthest from the current point. Return the sum of these maximized values.
+    """
     wp_options_map = {}
     current_wp = WAYPOINTS[0]
     total_distance = 0
@@ -84,8 +86,11 @@ def part2(data: str):
 
 
 def get_wp_options(point: str, wp_options_map: dict[str, str]):
-    """For a given waypoint, return a string of following waypoints up until
-    the given point is repeated (so index 0 is 1 away from the point, etc.)."""
+    """Get the following waypoints.
+
+    For a given waypoint, return a string of following waypoints up until the given
+    point is repeated (so index 0 is 1 away from the point, etc.).
+    """
     if point not in wp_options_map:
         point_idx = WAYPOINTS.index(point)
         wp_options_map[point] = "".join(
@@ -94,9 +99,9 @@ def get_wp_options(point: str, wp_options_map: dict[str, str]):
     return wp_options_map[point]
 
 
-# ==============================================================================
+# ======================================================================================
 # SCRIPT EXECUTION
-# ==============================================================================
+# ======================================================================================
 PROBLEM_PART = 1
 
 # Puzzle constants
@@ -122,8 +127,8 @@ if __name__ == "__main__":
 
 # ==============================================================================
 # ALTERNATIVE APPROACHES
-# ==============================================================================
-# ### Part 1
+# ============================================================================== ###
+# Part 1
 
 # # Initial approach: calculate all distances from one point to another first
 # # and put it in a dictionary, then follow the data path.
