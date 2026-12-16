@@ -41,8 +41,9 @@ def part_2(data):
 
 ########### SCRIPT EXECUTION ###########
 PROBLEM_PART = 2
-SAMPLE_NUM = 0  # Set to none for actual input, otherwise can reference sample2.txt or
-# others as needed.
+
+# Set to none for actual input, otherwise specify the sample file.
+SAMPLE_NUM = None
 
 
 def main() -> int | str | None:
