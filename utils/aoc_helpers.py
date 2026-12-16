@@ -99,14 +99,14 @@ def get_data_label(sample_num: int | None, use_label: bool) -> str:
 # ======================================================================================
 def solve_samples(
     solve_fn: Callable[[int, list[str], str], Any],
-    part1: Mapping[int, Any] | None = None,
-    part2: Mapping[int, Any] | None = None,
+    part_1: Mapping[int, Any] | None = None,
+    part_2: Mapping[int, Any] | None = None,
 ) -> None:
     """Validate sample test cases for Part 1 and Part 2."""
-    if part1:
-        verify_day_examples(solve_fn, 1, part1)
-    if part2:
-        verify_day_examples(solve_fn, 2, part2)
+    if part_1:
+        verify_day_examples(solve_fn, 1, part_1)
+    if part_2:
+        verify_day_examples(solve_fn, 2, part_2)
 
 
 def verify_day_examples(

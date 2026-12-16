@@ -25,7 +25,7 @@ def calculate_total(part: int, buttons: list[str]) -> int:
     """Calculate the total sum of values from the available buttons."""
     all_values = set("0")
     unchecked_values = set(all_values)  # Value starts at 0 Iterator length changes from
-    # part1 and part2
+    # part_1 and part_2
     button_iterator = range(3) if part == 1 else itertools.count(1)
 
     for _ in button_iterator:
@@ -51,14 +51,14 @@ def generate_new_values(
     Using the set of numbers that haven't had a button applied to them, get the list of
     new values generated when they have been button-ed.
     """
-    PART2 = 2
-    PART2_MAX_DIGITS = 4
+    PART_2 = 2
+    PART_2_MAX_DIGITS = 4
     values = set()
     for num in unchecked_nums:
         for button in buttons:
             new_value = push_button(num, button)
             # Don't include values if it's part 2 and the value is more than 4 digits.
-            if not (part == PART2 and len(new_value) > PART2_MAX_DIGITS):
+            if not (part == PART_2 and len(new_value) > PART_2_MAX_DIGITS):
                 values.add(new_value)
     return values
 
@@ -110,9 +110,9 @@ def main() -> int | None:
 def test_problem_samples() -> None:
     """Verify the given problem examples."""
     # Cases are built as a dictionary of [sample number, expected answer].
-    part1_cases = {1: 4268}
-    part2_cases = {1: 35332647}
-    solve_samples(solve, part1=part1_cases, part2=part2_cases)
+    part_1_cases = {1: 4268}
+    part_2_cases = {1: 35332647}
+    solve_samples(solve, part_1=part_1_cases, part_2=part_2_cases)
 
 
 if __name__ == "__main__":

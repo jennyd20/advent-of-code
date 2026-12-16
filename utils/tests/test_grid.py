@@ -163,7 +163,10 @@ def test_position_tuple_interoperability() -> None:
 
 
 def test_position_arithmetic() -> None:
-    """Test Position addition with Trajectory, subtraction, and blocked multiplication."""
+    """Test Position addition.
+
+    Test with Trajectory, subtraction, and blocked multiplication.
+    """
     p1 = Position(2, 3)
     p2 = Position(5, 1)
     tj = Trajectory(3, -2)

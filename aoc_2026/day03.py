@@ -90,9 +90,9 @@ def main() -> int | None:
 
 def test_problem_samples():
     """Verify the given problem examples."""
-    part1_cases = {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 5, 10: 30}
-    part2_cases = {1: 1, 11: 1, 12: 1, 13: 1, 14: 6, 15: 6, 4: 5, 16: 196}
-    solve_samples(solve, part1_cases, part2_cases)
+    part_1_cases = {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 5, 10: 30}
+    part_2_cases = {1: 1, 11: 1, 12: 1, 13: 1, 14: 6, 15: 6, 4: 5, 16: 196}
+    solve_samples(solve, part_1_cases, part_2_cases)
 
 
 if __name__ == "__main__":

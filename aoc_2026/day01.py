@@ -15,11 +15,11 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
     if problem_part == 1:
-        return part1(data)
-    return part2(data)
+        return part_1(data)
+    return part_2(data)
 
 
-def part1(data):
+def part_1(data):
     """Solution for part 1."""
     # Find the three MOST common number occurances and multiply them together. Count the
     # occurances of each value
@@ -28,7 +28,7 @@ def part1(data):
     return math.prod(int(i[0]) for i in top_3)
 
 
-def part2(data):
+def part_2(data):
     """Solution for part 2."""
     # Find the three LEAST common number occurances and multiply them together
     counts = Counter(data)

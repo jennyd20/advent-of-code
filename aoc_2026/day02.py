@@ -18,14 +18,14 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
     data_str = data[0]
     # Waypoints are roygbvroygbv...
     if problem_part == 1:
-        return part1(data_str)
-    return part2(data_str)
+        return part_1(data_str)
+    return part_2(data_str)
 
 
 # ======================================================================================
 # PART 1
 # ======================================================================================
-def part1(data: str) -> int:
+def part_1(data: str) -> int:
     """Solution for part 1.
 
     Calculate the total distance of waypoint traversal with the input data. Keep a map
@@ -62,7 +62,7 @@ def calculate_distance(point1: str, point2: str) -> int:
 # ======================================================================================
 # PART 2
 # ======================================================================================
-def part2(data: str):
+def part_2(data: str):
     """Solution for part 2.
 
     Using all the positions in the input (not in given order), find the one that is
@@ -116,9 +116,9 @@ def main() -> int | str | None:
 
 def test_problem_samples():
     """Verify the given problem examples."""
-    part1_cases = {1: 16, 2: 11, 3: 30, 4: 35}
-    part2_cases = {5: 32, 6: 33, 8: 103}
-    solve_samples(solve, part1_cases, part2_cases)
+    part_1_cases = {1: 16, 2: 11, 3: 30, 4: 35}
+    part_2_cases = {5: 32, 6: 33, 8: 103}
+    solve_samples(solve, part_1_cases, part_2_cases)
 
 
 if __name__ == "__main__":
@@ -132,7 +132,7 @@ if __name__ == "__main__":
 
 # # Initial approach: calculate all distances from one point to another first
 # # and put it in a dictionary, then follow the data path.
-# def part1(data: list | str, waypoints: list[str]):
+# def part_1(data: list | str, waypoints: list[str]):
 #     """Solution for part 1."""
 #     data=list[data]
 #     distance_map = create_distance_map(waypoints)
@@ -164,7 +164,7 @@ if __name__ == "__main__":
 # # Initial approach: for a given point, create a string of all the possible steps
 # # and see which furthest step was in the possible data options. Regenerate the
 # # options string after every step.
-# def part2(data: str | str, waypoints: list[str]):
+# def part_2(data: str | str, waypoints: list[str]):
 #     """Solution for part 2."""
 #     max_distance_data = []  # New data instructions
 #     original_data = list(list(data))

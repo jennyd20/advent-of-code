@@ -15,7 +15,7 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
     if data_label:
         print(f"Running Part {problem_part} ({data_label})...")
     if problem_part == 1:
-        return part1(data)
+        return part_1(data)
     # In part 2, the input is one long string.
     return num_instructions("".join(data))
 
@@ -23,7 +23,7 @@ def solve(problem_part: int, data: list[str], data_label: str | None = None) -> 
 # ======================================================================================
 # PART 1
 # ======================================================================================
-def part1(data: list | str) -> int:
+def part_1(data: list | str) -> int:
     """Solution for part 1."""
     debug_print()
     return sum(num_instructions(i) for i in data)
@@ -77,7 +77,7 @@ def check_instructions(instructions: str, barcode: str) -> bool:
 # ======================================================================================
 # PART 2
 # ======================================================================================
-def part2(data: list | str) -> int:
+def part_2(data: list | str) -> int:
     """Solution for part 2."""
     _ = data
     return 0
@@ -102,9 +102,9 @@ def main() -> int | None:
 
 def test_problem_samples() -> None:
     """Verify the given problem examples."""
-    part1_cases = {2: 3, 3: 2, 4: 5, 5: 4, 6: 1, 7: 1, 1: 16}
-    part2_cases = {8: 16}
-    solve_samples(solve, part1_cases, part2_cases)
+    part_1_cases = {2: 3, 3: 2, 4: 5, 5: 4, 6: 1, 7: 1, 1: 16}
+    part_2_cases = {8: 16}
+    solve_samples(solve, part_1_cases, part_2_cases)
 
 
 def debug_print(my_str: str | None = None):

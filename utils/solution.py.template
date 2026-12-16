@@ -17,14 +17,14 @@ def solve(part: int, data: list[str], data_label: str | None = None) -> int | st
     if data_label:
         print(f"Running Part {part} ({data_label})...")
     if part == 1:
-        return part1(data)
-    return part2(data)
+        return part_1(data)
+    return part_2(data)
 
 
 # ======================================================================================
 # PART 1
 # ======================================================================================
-def part1(data: list | str) -> int | str:
+def part_1(data: list | str) -> int | str:
     """Solution for part 1."""
     _ = data
     return 0
@@ -33,7 +33,7 @@ def part1(data: list | str) -> int | str:
 # ======================================================================================
 # PART 2
 # ======================================================================================
-def part2(data: list | str) -> int | str:
+def part_2(data: list | str) -> int | str:
     """Solution for part 2."""
     _ = data
     return 0
@@ -57,9 +57,9 @@ def test_problem_samples() -> None:
     """Verify the given problem examples."""
     # Cases are built as a dictionary of [sample_number: expected_answer].
     # Example - {2: 3, 3: 2, 4: 5, 5: 4}
-    part1_cases = {}
-    part2_cases = {}
-    solve_samples(solve, part1_cases, part2_cases)
+    part_1_cases = {}
+    part_2_cases = {}
+    solve_samples(solve, part_1_cases, part_2_cases)
 
 
 if __name__ == "__main__":

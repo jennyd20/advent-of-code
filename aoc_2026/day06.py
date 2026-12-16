@@ -20,8 +20,8 @@ def solve(part: int, data: list[str], data_label: str | None = None) -> int | st
         print(f"Running Part {part} ({data_label})...")
     light_map = process_input(data)
     if part == 1:
-        return part1(light_map)
-    return part2(light_map)
+        return part_1(light_map)
+    return part_2(light_map)
 
 
 def process_input(data: list[str]) -> dict[str, set[str]]:
@@ -69,7 +69,7 @@ def process_input(data: list[str]) -> dict[str, set[str]]:
 # ======================================================================================
 # PART 1
 # ======================================================================================
-def part1(light_map: dict[str, set[str]]) -> int | str:
+def part_1(light_map: dict[str, set[str]]) -> int | str:
     """Solution for part 1."""
     # Search for a light that has four neighbors. If there is more than one, eliminate
     # the edge lights and check again until a single light is found.
@@ -97,7 +97,7 @@ def part1(light_map: dict[str, set[str]]) -> int | str:
 # ======================================================================================
 # PART 2
 # ======================================================================================
-def part2(light_map: dict[str, set[str]]) -> int | str:
+def part_2(light_map: dict[str, set[str]]) -> int | str:
     """Solution for part 2."""
     # Turn the light map's values into a list of the neighbors and coordinates. value[0]
     # are neighbors and value[1] are coords.
@@ -133,9 +133,9 @@ def main() -> int | str | None:
 
 def test_problem_samples() -> None:
     """Verify the given problem examples."""
-    part1_cases = {1: 6}
-    part2_cases = {}
-    solve_samples(solve, part1_cases, part2_cases)
+    part_1_cases = {1: 6}
+    part_2_cases = {}
+    solve_samples(solve, part_1_cases, part_2_cases)
 
 
 if __name__ == "__main__":
