@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""
-Advent of Code 2026 - Day 7
+"""Advent of Code 2026 - Day 7.
+
 https://adventofcode.com/2026/day/7
 """
+
+from __future__ import annotations
 
 import dataclasses
 from collections import defaultdict
 from typing import Any, Protocol
+
 from utils.aoc_helpers import get_data, solve_samples
 
 
@@ -49,9 +52,12 @@ def parse_instruction(raw: str) -> Instruction:
 # ==============================================================================
 def part1() -> tuple[int, int]:
     """Solution for part 1."""
-    assert (shovel_instructions := LOCATION_INSTRUCTIONS["SHOVEL"][0])
-    assert (shovel_coordinates := shovel_instructions.get_coordinates())
-    return shovel_coordinates
+    shovel_instructions = LOCATION_INSTRUCTIONS["SHOVEL"][0]
+    if shovel_instructions is not None:
+        shovel_coordinates = shovel_instructions.get_coordinates()
+        if shovel_coordinates:
+            return shovel_coordinates
+    return (0, 0)
 
 
 # ==============================================================================
@@ -72,7 +78,9 @@ class Instruction(Protocol):
 
     def get_coordinates(
         self, coord_map: dict[str, tuple[int, int]] | None = None
-    ) -> tuple[int, int] | None: ...
+    ) -> tuple[int, int] | None:
+        """Get or generate the instruction's coordinates."""
+        ...
 
     def get_reference_coordinates(
         self, reference: str, coord_map: dict[str, tuple[int, int]] | None = None
@@ -136,8 +144,11 @@ class FromInstruction(Instruction):
 
 @dataclasses.dataclass(unsafe_hash=True)
 class BetweenInstruction(Instruction):
-    """Between instruction - location is exactly between the two locations. If
-    two of three location coordinates are known, calculate the third."""
+    """Between instruction.
+
+    location is exactly between the two locations. If
+    two of three location coordinates are known, calculate the third.
+    """
 
     reference1: str
     reference2: str
@@ -170,9 +181,12 @@ class BetweenInstruction(Instruction):
         return None
 
     def verify_references(self, ref1_coords, ref2_coords) -> None:
-        """Given that the current location's coordinates are known, make sure
-        that the references have correct coordinates (calculated using the one
-        known reference coordinate with this coordinate)."""
+        """Verify that the locations referenced have coordinates.
+
+        Given that the current location's coordinates are known, make sure that the
+        references have correct coordinates (calculated using the one known reference
+        coordinate with this coordinate).
+        """
         if (ref1_coords is None and ref2_coords is None) or (
             ref1_coords and ref2_coords
         ):
@@ -189,8 +203,11 @@ class BetweenInstruction(Instruction):
     def calculate_missing_coordinates(
         self, ref_coords: tuple[int, int]
     ) -> tuple[int, int] | None:
-        """Calculate the coordinate mirrored across the current location's
-        coordinates based on the reference coordinates."""
+        """Calculate the missing coordinate.
+
+        Calculate the coordinate mirrored across the current location's coordinates
+        based on the reference coordinates.
+        """
         if self.coordinates:
             x, y = self.coordinates
             rx, ry = ref_coords
