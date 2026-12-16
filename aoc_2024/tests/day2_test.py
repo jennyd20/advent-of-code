@@ -129,4 +129,4 @@ def test_part1_failures_with_dampener():
 
 
 if __name__ == "__main__":
-    pytest.main()
+    raise SystemExit(pytest.main([__file__]))

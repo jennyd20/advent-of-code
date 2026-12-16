@@ -7,6 +7,5 @@ def test_text_to_almanac_map():
     assert result == [(1, 2, 3), (4, 5, 6)]
 
 
-
 if __name__ == "__main__":
-    pytest.main()
+    raise SystemExit(pytest.main([__file__]))

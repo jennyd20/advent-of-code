@@ -690,7 +690,5 @@ def test_ending_slice_with_starting_with_middle():
 
 
 ####################################################
-
-
 if __name__ == "__main__":
-    pytest.main()
+    raise SystemExit(pytest.main([__file__]))

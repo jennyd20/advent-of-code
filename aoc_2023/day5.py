@@ -1,7 +1,10 @@
 import lib
 
 # Limit memory usage so I don't burn down the house with an overheating processor
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None
 
 # resource.setrlimit(resource.RLIMIT_AS, (100 * 1024 * 1024, 100 * 1024 * 1024))
 
@@ -89,6 +92,7 @@ def map_one_range(map, id_range_pair):
 def map_lookup(map, all_ids_and_ranges):
     # Find the overlap between the id and id+range and the values in the map
     new_id_range_pairs = []
+    all_unmapped_ranges = []
     for m in map:
         all_unmapped_ranges = []
         for id_range_pair in all_ids_and_ranges:

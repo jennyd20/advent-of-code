@@ -154,4 +154,4 @@ def test_day12():
 
 
 if __name__ == "__main__":
-    pytest.main()
+    raise SystemExit(pytest.main([__file__]))
