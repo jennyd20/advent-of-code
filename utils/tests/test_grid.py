@@ -1,4 +1,4 @@
-"""Test the utils/grid.py module.
+"""Unit tests for utils.grid.
 
 Written primarily by Google AI.
 """

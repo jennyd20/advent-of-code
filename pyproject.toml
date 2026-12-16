@@ -18,16 +18,19 @@ packages = ["utils"]
 extend-exclude = ["aoc_2022", "aoc_2023", "aoc_2024", "aoc_2025"]
 force-exclude = true
 
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 72
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "D", "PL", "B", "RUF"]
 ignore = ["D100"] # Matches pylint's disable = ["missing-module-docstring"]
+fixable = ["I", "RUF022", "D201", "D202", "D204", "D205"]
 extend-safe-fixes = ["D205"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google" # Or "pep257"
 
 [tool.ruff.lint.per-file-ignores]
-
-# RUF005 (collection-literal-concatenation)
 "**/tests/**/*.py" = ["D103", "PLR2004", "RUF005"] # Skips missing docstrings & magic value warnings in tests
 "**/test_*.py" = ["D103", "PLR2004", "RUF005"]

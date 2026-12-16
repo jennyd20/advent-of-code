@@ -12,7 +12,7 @@ from utils.aoc_helpers import get_data, solve_samples
 
 
 # ======================================================================================
-# MAIN_SOLVER
+# MAIN SOLVER
 # ======================================================================================
 def solve(part: int, data: list[str], data_label: str | None = None) -> int | str:
     """Solve the day's Advent of Code problem."""
@@ -40,30 +40,48 @@ def process_input(data: list[str]) -> dict[str, set[str]]:
     return dict(lights)
 
 
-# def process_input(data: list[str]) -> dict[str, Light]: """Convert the raw input into
-# a dictionary of ids and light objects.""" lights = {} for line in data: light_id,
-# neighbors = line.split("-") neighbor_list = neighbors.split(",") # Ensure all the
-# listed lights are accounted for for l in [light_id] + neighbor_list: if l not in
-# lights: lights[l] = Light(l) # Add connections both directions between this light and
-# its neighbors. light = lights[light_id] for n in neighbor_list: neighbor = lights[n]
-# light.add_neighbor(neighbor) neighbor.add_neighbor(light)
+# --------------------------------------------------------------------------------------
+# # process_input v1
+# def process_input(data: list[str]) -> dict[str, Light]:
+#     """Convert the raw input into a dictionary of ids and light objects."""
+#     lights = {}
+#     for line in data:
+#         light_id, neighbors = line.split("-")
+#         neighbor_list = neighbors.split(",")
+#         # Ensure all the listed lights are accounted for
+#         for l in [light_id] + neighbor_list:
+#             if l not in lights:
+#                 lights[l] = Light(l)
+#                 # Add connections between this light and its neighbors.
+#                 light = lights[light_id]
+#                 for n in neighbor_list:
+#                     neighbor = lights[n]
+#                     light.add_neighbor(neighbor)
+#                     neighbor.add_neighbor(light)
+#     return lights
 
-# return lights
 
+# @dataclasses.dataclass(frozen=True)
+# class Light[T]:
+#     """Light class."""
 
-# @dataclasses.dataclass(frozen=True) class Light[T]: """Light class."""
+#     light_id: str
+#     neighbors: set[Light] = dataclasses.field(
+#         default_factory=set, compare=False, hash=False
+#     )
 
-# light_id: str neighbors: set[Light] = dataclasses.field( default_factory=set,
-# compare=False, hash=False )
+#     def __repr__(self) -> str:
+#         """String representation of a light."""
+#         neighbor_ids = [n.light_id for n in self.neighbors]
+#         return f"Id {self.light_id!r} [neighbors: {' '.join(neighbor_ids)}]"
 
-# def __repr__(self) -> str: """Light repr""" neighbor_ids = [n.light_id for n in
-# self.neighbors] return f"Id {self.light_id!r} [neighbors: {' '.join(neighbor_ids)}]"
+#     def add_neighbor(self, neighbor):
+#         """Add a light as a neighbor."""
+#         self.neighbors.add(neighbor)
 
-# def add_neighbor(self, neighbor): """Add a light as a neighbor."""
-# self.neighbors.add(neighbor)
-
-# def num_neighbors(self): """Returns the light's number of neighbors.""" return
-# len(self.neighbors)
+#     def num_neighbors(self):
+#         """Returns the light's number of neighbors."""
+#         return len(self.neighbors)
 
 
 # ======================================================================================
