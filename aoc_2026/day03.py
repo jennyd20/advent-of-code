@@ -61,7 +61,7 @@ def is_valid_square(corner1: Position, corner2: Position, data_grid: Grid) -> bo
 
     # Calculate the trajectory and apply it to each point to get the next corner, then
     # verify that corner is a tree.
-    tj = corner1.get_trajectory(corner2)
+    tj = corner1.get_trajectory_to(corner2)
 
     corner = corner2
     # Already checked two corners, so only need to check two more.
