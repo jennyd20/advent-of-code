@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 
 from utils.aoc_helpers import (
-    PartNum,
     Solution,
     SolveFn,
     get_data,
@@ -117,15 +116,15 @@ def test_solve_samples_passes_and_supports_decorators(tmp_path: Path) -> None:
     (input_dir / "day06_sample1.txt").write_text("10\n20\n", encoding="utf-8")
     (input_dir / "day06_sample2.txt").write_text("5\n", encoding="utf-8")
 
-    def dummy_decorator(fn: SolveFn) -> Callable[[PartNum, list[str], str], Solution]:
+    def dummy_decorator(fn: SolveFn) -> Callable[[int, list[str], str], Solution]:
         @functools.wraps(fn)
-        def wrapper(part: PartNum, data: list[str], label: str) -> Solution:
+        def wrapper(part: int, data: list[str], label: str) -> Solution:
             return fn(part, data, label)
 
         return wrapper
 
     @dummy_decorator
-    def solve(part: PartNum, data: list[str], label: str) -> Solution:
+    def solve(part: int, data: list[str], label: str) -> Solution:
         assert label.startswith("sample")
         nums = [int(x) for x in data]
         return sum(nums) if part == 1 else max(nums)
@@ -144,13 +143,13 @@ def test_solve_samples_raises_on_wrong_answer_or_none(tmp_path: Path) -> None:
     input_dir.mkdir()
     (input_dir / "day07_sample1.txt").write_text("123\n", encoding="utf-8")
 
-    def solve_wrong(part: PartNum, data: list[str], label: str) -> Solution:
+    def solve_wrong(part: int, data: list[str], label: str) -> Solution:
         return "123"
 
     with pytest.raises(AssertionError, match="expected 123, got '123'"):
         solve_samples(solve_wrong, part_1={1: 123}, caller_file=caller)
 
-    def solve_unimplemented(part: PartNum, data: list[str], label: str) -> Solution:
+    def solve_unimplemented(part: int, data: list[str], label: str) -> Solution:
         return None  # type: ignore[return-value]
 
     with pytest.raises(AssertionError, match="solve_fn returned None"):

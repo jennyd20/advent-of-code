@@ -1,11 +1,11 @@
 # Private repo for problem inputs
 inputs-repo
-**/input
+aoc_*/input
 
 # Environment settings
 .venv/
 .vscode/settings.json
-.env
+**/.env
 *.egg-info/
 
 # Python
@@ -13,4 +13,5 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache
+.ruff_cache
 .python-version

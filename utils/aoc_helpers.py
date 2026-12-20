@@ -7,10 +7,8 @@ import inspect
 import os
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Literal
 
 __all__ = [
-    "PartNum",
     "Solution",
     "SolveFn",
     "get_data",
@@ -23,9 +21,8 @@ __all__ = [
 DEFAULT_INPUT_FOLDER = "input"
 DEFAULT_EXTENSION = ".txt"
 
-type PartNum = Literal[1, 2]
 type Solution = int | str | tuple | None
-type SolveFn = Callable[[PartNum, list[str], str], Solution]
+type SolveFn = Callable[[int, list[str], str], Solution]
 
 
 # ======================================================================================
@@ -36,8 +33,8 @@ def get_day_input_dir(
 ) -> Path:
     """Return the directory path where puzzle inputs for a day are stored.
 
-    Supports both per-day subdirectories (`<year>/input/<day>`) for keeping
-    multiple sample files organized and a flat input folder (`<year>/input`).
+    Supports both per-day subdirectories (`aoc_<year>/input/<day>`) for keeping
+    multiple sample files organized and a flat input folder (`aoc_<year>/input`).
 
     Args:
         year_dir: Path to the year directory (e.g., `aoc_2026`).
@@ -89,8 +86,8 @@ def get_data(
 ) -> tuple[list[str], str]:
     """Load puzzle input lines and an origin label for the calling day.
 
-    Checks `<year>/input/<day>/` first so days with multiple sample files can
-    stay isolated, then falls back to `<year>/input/`. If invoked from a test
+    Checks `aoc_<year>/input/<day>/` first so days with multiple sample files can
+    stay isolated, then falls back to `aoc_<year>/input/`. If invoked from a test
     file inside a `tests/` directory (`test_<day>.py` or `<day>_test.py`),
     automatically resolves up to the parent year folder and strips the test
     affixes. Includes a human-readable label identifying the loaded input source.
@@ -215,7 +212,7 @@ def solve_samples(
 
 def _verify_samples(
     solve_fn: SolveFn,
-    part_num: PartNum,
+    part_num: int,
     samples: Mapping[int, Solution],
     caller_file: str | os.PathLike[str] | None = None,
 ) -> None:
